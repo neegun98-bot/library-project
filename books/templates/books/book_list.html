@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Список книг</title>
+<style>
+body { font-family: Arial; max-width: 1200px; margin: 0 auto; padding: 20px; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.book-card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fafafa; }
+.rating { color: #f5a623; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>📚 Список книг</h1>
+<div class="book-grid">
+{% for book in books %}
+<div class="book-card">
+    <h2>{{ book.title }}</h2>
+    <p><strong>Автор:</strong> {{ book.author }}</p>
+    <p><strong>Издатель:</strong> {{ book.publisher.name }}</p>
+    <p><strong>Год:</strong> {{ book.published_date.year }}</p>
+    <p><strong>Цена:</strong> {{ book.price }} ₽</p>
+    <p class="rating">⭐ {{ book.avg_rating|default:"Нет оценок"|floatformat:1 }}</p>
+</div>
+{% endfor %}
+</div>
+</body>
+</html>

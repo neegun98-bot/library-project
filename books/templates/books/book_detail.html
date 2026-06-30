@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>{{ book.title }}</title>
+<style>
+body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+.review { border-bottom: 1px solid #ddd; padding: 10px 0; }
+.rating { color: #f5a623; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>{{ book.title }}</h1>
+<p><strong>Автор:</strong> {{ book.author }}</p>
+<p><strong>Издатель:</strong> {{ book.publisher.name }}</p>
+<p><strong>Год:</strong> {{ book.published_date.year }}</p>
+<p><strong>Цена:</strong> {{ book.price }} ₽</p>
+<p><strong>Описание:</strong> {{ book.description }}</p>
+<p><strong>Магазины:</strong> 
+    {% for store in book.stores.all %}{{ store.name }}{% if not forloop.last %}, {% endif %}{% empty %}Не продаётся{% endfor %}
+</p>
+<p class="rating">⭐ {{ book.average_rating|floatformat:1 }}</p>
+<h2>Отзывы ({{ book.reviews.count }})</h2>
+{% for review in book.reviews.all %}
+<div class="review">
+    <strong>{{ review.reviewer_name }}</strong> — {{ review.rating }}⭐
+    <p>{{ review.comment }}</p>
+</div>
+{% empty %}
+<p>Нет отзывов.</p>
+{% endfor %}
+<a href="{% url 'books:book_list' %}">← Назад к списку</a>
+</body>
+</html>
